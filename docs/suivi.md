@@ -130,3 +130,40 @@ Cette page documente l’évolution du projet Vignette semaine par semaine.
 - Terminer le modèle de données (DTO)
 - Rendre la clé de signature des jetons persistante entre deux redémarrages
 - Faire tourner les tests d'intégration (avec Docker)
+
+---
+
+## Semaine 5 (27 novembre – 3 décembre)
+
+### Objectifs de la période
+- Terminer le modèle de données (DTO)
+- Regrouper les notifications en un seul système
+- Pouvoir visualiser un scénario sans le télécharger
+- Faire tourner les tests d'intégration (avec Docker)
+
+### Travail réalisé
+
+!!! abstract "Avancement"
+    - [x] Modèle de données et nettoyage des DTO
+    - [x] Un seul système de notifications (toasts)
+    - [x] Visualisation d'un scénario en HTML, sans téléchargement
+    - [x] Tests, y compris les tests d'intégration avec Docker
+    - [ ] Annuler (undo) sur plusieurs étapes : tenté, pas abouti
+
+| Sujet | Ce qui a été fait |
+|-------|-------------------|
+| DTO | `@Schema` avec description et exemple sur chaque champ des 23 DTO de `api/dto/` (valeurs possibles listées pour les statuts) ; noms Swagger uniformisés sans le suffixe `Dto` ; exemples Glottolog corrigés (`language`, `dialect`, `family`) ; 4 DTO jamais utilisés supprimés. Aucun champ renommé : le JSON reçu par le front est identique. |
+| Modèle de données | Nouveau `docs/modele-donnees-dto.md` : vue d'ensemble, un diagramme Mermaid par domaine, tableau requête → endpoint → réponse, marche à suivre pour ajouter un DTO. |
+| Notifications | Messages écrits dans la page remplacés par `toast.success` / `toast.error` (vues admin, `ScenarioManageView`, `UserView`, lecteur) ; messages affichés deux fois corrigés (audio, upload d'images, enregistrement rapide, login/register) ; une notification serveur en temps réel déclenche aussi un toast. Toasts passés au-dessus de toutes les fenêtres (`z-index` 1200 → 10000). |
+| Vue HTML | Troisième choix « HTML — View in browser » dans le menu de téléchargement : nouvel onglet avec titre, auteur, ambiance et chaque scène (image, prises audio, transcription, glose, traduction). Images et sons intégrés : la page fonctionne seule, même hors ligne. Disponible dans le lecteur, le Studio, la liste des scénarios et les favoris. |
+| Tests | 6 nouveaux tests (`scenarioHtmlView.test.js`). 405 tests backend passent, dont les 16 tests d'intégration (lancés avec Docker), et 211 tests frontend ; le build Vite réussit. |
+
+!!! warning "Limites connues"
+    - Undo : pas réussi à le faire fonctionner, non inclus.
+    - Vue HTML : les sons étant intégrés, la page peut être lourde pour un gros scénario.
+    - Le bouton affiche « Downloading… » pendant la préparation de la page HTML.
+    - Diagrammes Mermaid relus à la main, pas validés automatiquement.
+
+### Prochaines étapes
+- **Déploiement de l'application, prévu la semaine prochaine (semaine 6)**
+- Rendre la clé de signature des jetons persistante entre deux redémarrages
