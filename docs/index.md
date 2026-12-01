@@ -15,14 +15,14 @@ title: Vue d'ensemble du projet
 !!! info "Informations générales"
     **Session**: Automne 2026  
     **Auteur(s)**: Ryan Sari 20266065 
-    **Thème(s)**: Développement backend, qualité du code, sécurité, base de données  
+    **Thème(s)**: Développement backend et frontend, qualité du code, sécurité, base de données, documentation de l'API  
     **Superviseur(s)**: Louis-Edouard Lafontant (DIRO, Université de Montréal)  
 
 ## Description du projet
 
 ### Contexte
 
-Vignette est une application web dont le backend (Java) gère des scénarios composés d'images, de miniatures et d'audios, avec des comptes utilisateurs, des collaborations par invitation, des forks soumis à approbation, des likes et favoris, des notifications et un suivi des langues (données Glottolog).
+Vignette est une application web dont le backend (Java) gère des scénarios composés d'images, de miniatures et d'audios, avec des comptes utilisateurs, des collaborations par invitation, des forks soumis à approbation, des likes et favoris, des notifications et un suivi des langues (données Glottolog). Le frontend (Vue) permet de créer, enregistrer et lire ces scénarios.
 
 Le backend a évolué par couches successives, ce qui a laissé de la logique dupliquée, des règles de validation incohérentes et plusieurs failles de sécurité.
 
@@ -47,14 +47,22 @@ Assainir le backend de Vignette, puis préparer son évolution :
 5. Définir un modèle de données et un système de priorités.
 6. Évaluer l'usage de Supabase.
 7. Enregistrer les vignettes du Vignette Maker en SVG (avec leur dessin) et réintroduire le format SVG de façon sécurisée.
+8. Simplifier l'interface : un seul système de notifications, et la possibilité de voir un scénario en HTML sans le télécharger.
+9. Déployer l'application.
 
 ### Méthodologie
 
-Démarche en trois temps : **audit** (documenter les problèmes), **correction** par ordre de priorité (doublons, refactoring, puis sécurité et base de données), puis **évolution** (modèle de données, priorités). Le travail est suivi semaine par semaine dans la page [Suivi](suivi.md).
+Démarche en trois temps : **audit** (documenter les problèmes), **correction** par ordre de priorité (doublons, refactoring, puis sécurité et base de données), puis **évolution** (modèle de données, priorités, nouvelles fonctionnalités, déploiement). Le travail est suivi semaine par semaine dans la page [Suivi](suivi.md).
 
 ### Validation et Évaluation
 
-<!-- À compléter : tests ajoutés, vérification de chaque point du document d'audit, scénarios de non-régression. -->
+Chaque correction est accompagnée de tests automatisés, lancés à chaque série de changements :
+
+- **Backend** : 405 tests passent, dont 16 tests d'intégration sur une vraie base PostgreSQL (Testcontainers, avec Docker) et un test qui vérifie la documentation Swagger.
+- **Frontend** : 211 tests passent et le build Vite réussit.
+- **Audit** : chaque problème du document de la semaine 1 est repris dans le [suivi](suivi.md) avec la correction faite.
+
+Les limites connues (fonctionnalités non abouties, cas non couverts) sont signalées à chaque semaine du suivi.
 
 ## Échéancier
 
@@ -66,6 +74,8 @@ Démarche en trois temps : **audit** (documenter les problèmes), **correction**
 | 1 | 30 oct – 5 nov | Prise en main du projet et audit du backend | Document « Backend Vignette : résumé des problèmes trouvés » | ✅ Terminé |
 | 2 | 6 – 12 nov | Correction des doublons de données et du code dupliqué | Code corrigé (sections 1.1 et 1.2) | ✅ Terminé |
 | 3 | 13 – 19 nov | Schéma de BD unifié, sécurité, refactoring, priority, utils, étude Supabase | Code corrigé (section 1.3 et BD) | ✅ Terminé |
-| 4 | 20 – 26 nov | Organisation du code, baseline SQL réécrite, retour du SVG sécurisé, contrôleur vignette SVG, téléchargement SVG/ZIP, suppression par l'admin, documentation, tests, site de suivi | Document « Backend Vignette : travail réalisé », site de suivi | 🔄 En cours |
-| 3 – 4 | 13 nov – | Modèle de données (DTO) | Modèle de données | 🔄 En cours |
+| 4 | 20 – 26 nov | Organisation du code, baseline SQL réécrite, retour du SVG sécurisé, contrôleur vignette SVG, téléchargement SVG/ZIP, suppression par l'admin, documentation, tests, site de suivi | Document « Backend Vignette : travail réalisé », site de suivi | ✅ Terminé |
+| 3 – 5 | 13 nov – 3 déc | Modèle de données (DTO) | `docs/modele-donnees-dto.md`, DTO documentés dans Swagger | ✅ Terminé |
+| 5 | 27 nov – 3 déc | Documentation des DTO, notifications regroupées (toasts), vue HTML des scénarios, tests d'intégration avec Docker | Document « Vignette : travail réalisé (suite) » | 🔄 En cours |
+| 6 | 4 – 10 déc | Déploiement de l'application | Application en ligne | ⏳ À venir |
 | — | <!-- dates --> | Présentation + Rapport | Présentation + Rapport | ⏳ À venir |

@@ -74,4 +74,4 @@ git push
 
 Le nom du site, la navigation, l'URL publiée et le dépôt associé se modifient dans [zensical.toml](zensical.toml).
 
-> Le dépôt ne contient pas encore de workflow GitHub Actions : le déploiement sur GitHub Pages reste à configurer si nécessaire.
+Le site est publié automatiquement sur GitHub Pages à chaque push sur `main` (workflow [.github/workflows/docs.yml](.github/workflows/docs.yml)).

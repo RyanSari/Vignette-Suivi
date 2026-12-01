@@ -48,6 +48,26 @@ https://glottolog.org
 
 Source des données de langues utilisées par les pipelines d'import de Vignette.
 
+**Swagger / OpenAPI.** *Annotations Swagger Core (`@Schema`)*.
+https://github.com/swagger-api/swagger-core/wiki/Swagger-2.X---Annotations
+
+Utilisée pour documenter chaque champ des DTO (description, exemple, valeurs possibles) dans la documentation Swagger de l'API.
+
+**Mermaid.** *Documentation*.
+https://mermaid.js.org
+
+Utilisée pour écrire les diagrammes du modèle de données (`docs/modele-donnees-dto.md`), affichés directement par GitHub.
+
+**Testcontainers.** *Documentation*.
+https://testcontainers.com
+
+Utilisée pour lancer les tests d'intégration sur une vraie base PostgreSQL dans Docker.
+
+**Supabase.** *Documentation*.
+https://supabase.com/docs
+
+Utilisée pour évaluer Supabase comme base de données de production (PostgreSQL hébergé).
+
 ### Sécurité
 
 **MDN Web Docs.** *Content Security Policy (CSP)*.
@@ -55,12 +75,38 @@ https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
 
 Utilisée pour limiter l'exécution de scripts lors de l'affichage des vignettes SVG.
 
+### Frontend
+
+**MDN Web Docs.** *Window.open()*.
+https://developer.mozilla.org/en-US/docs/Web/API/Window/open
+
+Utilisée pour ouvrir la vue HTML d'un scénario dans un nouvel onglet sans qu'il soit bloqué comme pop-up.
+
+**MDN Web Docs.** *FileReader.readAsDataURL()*.
+https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL
+
+Utilisée pour intégrer les images et les sons directement dans la page HTML d'un scénario, afin qu'elle fonctionne hors ligne.
+
+### Vidéos
+
+**Programming w/ Professor Sluiter.** *What is a DTO? Data Transfer Object* (YouTube).
+https://www.youtube.com/watch?v=F9M9bUq-0Z0
+
+Utilisée pour comprendre ce qu'est un DTO et pourquoi on l'utilise entre l'API et le front, avant de documenter et nettoyer les DTO de Vignette (semaine 5).
+
+**YouTube.** *Autres tutoriels vidéo* (semaine 3, 4 et 5).
+
+Utilisés pour comprendre les autres notions travaillées cette semaine.
 
 ### Projet et outils
 
 **Document d'audit interne.** *Backend Vignette : résumé des problèmes trouvés*, semaine 1 du projet.
 
 Point de départ de tout le travail : liste des problèmes de doublons, de code dupliqué et de sécurité à corriger.
+
+**Comptes rendus internes.** *Backend Vignette : travail réalisé* (semaine 4) et *Vignette : travail réalisé (suite)* (semaine 5).
+
+Résumé détaillé des modifications, des tests et des limites connues, repris dans la page [Suivi](suivi.md).
 
 **Département d'informatique et de recherche opérationnelle (UdeM).** *Template de site de projet IFT3150*.
 https://github.com/udem-diro/template-projet
