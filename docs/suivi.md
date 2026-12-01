@@ -162,8 +162,6 @@ Cette page documente l’évolution du projet Vignette semaine par semaine.
     - Undo : pas réussi à le faire fonctionner, non inclus.
     - Vue HTML : les sons étant intégrés, la page peut être lourde pour un gros scénario.
     - Le bouton affiche « Downloading… » pendant la préparation de la page HTML.
-    - Diagrammes Mermaid relus à la main, pas validés automatiquement.
 
 ### Prochaines étapes
 - **Déploiement de l'application, prévu la semaine prochaine (semaine 6)**
-- Rendre la clé de signature des jetons persistante entre deux redémarrages
