@@ -165,3 +165,39 @@ Cette page documente l’évolution du projet Vignette semaine par semaine.
 
 ### Prochaines étapes
 - **Déploiement de l'application, prévu la semaine prochaine (semaine 6)**
+
+---
+
+## Semaine 6 (4 – 10 décembre)
+
+### Objectifs de la période
+- Mettre l'application en ligne
+- Séparer le backend et le frontend dans le dépôt
+- Faciliter le démarrage du projet en local et simplifier la documentation
+- Corriger les bugs trouvés en chemin
+
+### Travail réalisé
+
+!!! abstract "Avancement"
+    - [x] Backend et frontend séparés (`backend/`, `frontend/`)
+    - [x] Tableau du modèle de données complété (ce qui est envoyé à chaque requête)
+    - [x] Petits pays ajoutés sur les cartes
+    - [x] Démarrage en une commande (`./start.sh`)
+    - [x] README et documentation simplifiés
+    - [x] Corrections de bugs
+    - [x] Application en ligne : [site](https://vignette-web-j5qs.onrender.com) et [API](https://vignette-v2fb.onrender.com) sur Render, base Supabase
+
+| Sujet | Ce qui a été fait |
+|-------|-------------------|
+| Organisation du dépôt | Le Java et les scripts Python passent dans `backend/`, le frontend (ancien dossier `vite`) dans `frontend/` : 471 fichiers déplacés, historique Git conservé. `package.json` renommé `vignette-frontend` ; un seul fichier de configuration (`vite.config.js` au lieu de `vite.config.js` + `vitest.config.js`) ; les 3 workflows CI et les liens de la documentation pointent vers les nouveaux dossiers. |
+| Modèle de données | Le tableau des requêtes de `docs/modele-donnees-dto.md` a une nouvelle colonne « Ce qui est envoyé » pour les 24 requêtes (champs, types, valeurs acceptées, champs optionnels) et un exemple de requête HTTP complète. |
+| Petits pays | La carte du monde allégée (110m) ne contenait pas une soixantaine de petits pays (Comores, Maurice, Singapour, Malte…). Nouveau module partagé `utils/worldCountryShapes.js` qui ajoute les 61 pays manquants, extraits de la carte 50m (31 Ko au lieu d'environ 750 Ko) par `scripts/build-small-countries.mjs`. Les territoires sans contour (Réunion, Mayotte…) restent trouvables par la recherche. Côté backend, `CountryGeoService` utilise la carte 50m : un clic sur un petit pays le trouve. |
+| Démarrage | `./start.sh` remplace une dizaine d'étapes manuelles : vérifie les outils, libère les ports 8081 et 5173, démarre PostgreSQL, crée l'utilisateur et la base si besoin, installe les dépendances manquantes, lance backend et frontend. Ctrl+C arrête tout ; `./start.sh prod` utilise Supabase. |
+| Documentation | README racine 288 → 108 lignes, détail dans `backend/README.md` et `frontend/README.md` (nouveaux). `docs/glottolog-import.md` 389 → 225 lignes, réécrit selon le worker Python actuel. Script `migrate_h2_to_postgres.py` (ancienne base H2) supprimé. |
+| Bugs corrigés | Filtre « Dialects » de la page Langues (toujours « 0 result(s) ») : filtré par la base (paramètre `level` de `GET /api/languages`) et gardé dans l'URL. Recherche et filtre par langue des scénarios : ne se limitent plus aux 50 premières langues, ignorent les accents, acceptent l'identifiant Glottolog. Scénarios sans coordonnées (216 langues) placés au centre du premier pays de la langue sur le globe. « Learning cards » fictives retirées. `System.out.println` remplacés par le logger Spring. Code mort supprimé (`AudioPanel`, `PaginationControls`, `ScenarioCard` : environ 900 lignes). |
+| Mise en ligne | Nouveau `backend/Dockerfile` (compilation Maven, puis JRE léger + Python pour le worker Glottolog, sans droits administrateur). Base Supabase réparée pour Flyway (V1 réécrite après avoir été appliquée). Mémoire limitée pour tenir dans les 512 Mo de l'instance gratuite (386 Mo utilisés). Frontend servi par Render, qui transmet `/api/*` à l'API sous le même domaine (cookies et CSRF sans configuration). Images et audios stockés dans Supabase Storage (`APP_STORAGE_TYPE`), les 14 fichiers existants transférés. |
+| Tests | Nouveaux : `SupabaseBlobStoreTest` (7), `CountryGeoServiceTest` (Comores, Maurice, Singapour, Malte, Saint-Marin), `worldCountryShapes.test.js` (4), `languages.test.js` (3). 414 tests backend passent, dont les 16 tests d'intégration (avec Docker), et 214 tests frontend ; le build Vite réussit. Vérifié à la main : image Docker à 512 Mo, site en ligne (langues, filtre des dialectes, accès direct à une page, images et audios depuis Supabase). |
+
+
+### Prochaines étapes
+- **Présentation du projet la semaine du 14 décembre**
