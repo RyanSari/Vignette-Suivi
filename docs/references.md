@@ -100,13 +100,15 @@ Utilisés pour comprendre les autres notions travaillées cette semaine.
 
 ### Projet et outils
 
-**Document d'audit interne.** *Backend Vignette : résumé des problèmes trouvés*, semaine 1 du projet.
+**Document d'audit interne.** *Backend Vignette : résumé des problèmes trouvés*, semaine 1 du projet. [PDF](rendus/semaine1-audit-backend.pdf)
 
 Point de départ de tout le travail : liste des problèmes de doublons, de code dupliqué et de sécurité à corriger.
 
-**Comptes rendus internes.** *Backend Vignette : travail réalisé* (semaine 4) et *Vignette : travail réalisé (suite)* (semaine 5).
+**Comptes rendus internes.** Résumé détaillé des modifications, des tests et des limites connues, repris dans la page [Suivi](suivi.md) :
 
-Résumé détaillé des modifications, des tests et des limites connues, repris dans la page [Suivi](suivi.md).
+- *Backend Vignette : travail réalisé* (semaine 4). [PDF](rendus/semaine4-travail-realise.pdf)
+- *Vignette : travail réalisé (suite)* (semaine 5). [PDF](rendus/semaine5-travail-realise-suite.pdf)
+- *Vignette : travail réalisé (suite)* (semaine 6). [PDF](rendus/semaine6-travail-realise-suite.pdf)
 
 **Département d'informatique et de recherche opérationnelle (UdeM).** *Template de site de projet IFT3150*.
 https://github.com/udem-diro/template-projet
