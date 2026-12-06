@@ -123,7 +123,6 @@ Cette page documente l’évolution du projet Vignette semaine par semaine.
 
 !!! warning "Limites connues"
     - Le décor des vignettes reste une image dans le SVG.
-    - Pas encore de bouton « Edit vignette » dans l'interface.
     - Après un redémarrage du serveur, il faut se reconnecter (clé JWT recréée).
 
 ### Prochaines étapes
@@ -196,7 +195,7 @@ Cette page documente l’évolution du projet Vignette semaine par semaine.
 | Documentation | README racine 288 → 108 lignes, détail dans `backend/README.md` et `frontend/README.md` (nouveaux). `docs/glottolog-import.md` 389 → 225 lignes, réécrit selon le worker Python actuel. Script `migrate_h2_to_postgres.py` (ancienne base H2) supprimé. |
 | Bugs corrigés | Filtre « Dialects » de la page Langues (toujours « 0 result(s) ») : filtré par la base (paramètre `level` de `GET /api/languages`) et gardé dans l'URL. Recherche et filtre par langue des scénarios : ne se limitent plus aux 50 premières langues, ignorent les accents, acceptent l'identifiant Glottolog. Scénarios sans coordonnées (216 langues) placés au centre du premier pays de la langue sur le globe. « Learning cards » fictives retirées. `System.out.println` remplacés par le logger Spring. Code mort supprimé (`AudioPanel`, `PaginationControls`, `ScenarioCard` : environ 900 lignes). |
 | Mise en ligne | Nouveau `backend/Dockerfile` (compilation Maven, puis JRE léger + Python pour le worker Glottolog, sans droits administrateur). Base Supabase réparée pour Flyway (V1 réécrite après avoir été appliquée). Mémoire limitée pour tenir dans les 512 Mo de l'instance gratuite (386 Mo utilisés). Frontend servi par Render, qui transmet `/api/*` à l'API sous le même domaine (cookies et CSRF sans configuration). Images et audios stockés dans Supabase Storage (`APP_STORAGE_TYPE`), les 14 fichiers existants transférés. |
-| Tests | Nouveaux : `SupabaseBlobStoreTest` (7), `CountryGeoServiceTest` (Comores, Maurice, Singapour, Malte, Saint-Marin), `worldCountryShapes.test.js` (4), `languages.test.js` (3). 414 tests backend passent, dont les 16 tests d'intégration (avec Docker), et 214 tests frontend ; le build Vite réussit. Vérifié à la main : image Docker à 512 Mo, site en ligne (langues, filtre des dialectes, accès direct à une page, images et audios depuis Supabase). |
+| Tests | Nouveaux : `SupabaseBlobStoreTest` (7), `CountryGeoServiceTest` (Comores, Maurice, Singapour, Malte, Saint-Marin), `worldCountryShapes.test.js` (4), `languages.test.js` (3). 414 tests backend passent, dont les 16 tests d'intégration (avec Docker), et 214 tests frontend ; le build Vite réussit. Vérifié à la main : image Docker à 512 Mo, site en ligne (inscription et connexion avec un vrai compte, langues, filtre des dialectes, accès direct à une page, images et audios depuis Supabase). |
 
 
 ### Prochaines étapes
