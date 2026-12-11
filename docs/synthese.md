@@ -138,7 +138,7 @@ Chaque problème du document d'audit de la semaine 1 est repris dans le [suivi](
 
 ## 4. Bilan
 
-Le projet s'est déroulé sur six semaines, du 30 octobre au 4 décembre 2026. J'ai reçu une application riche mais qui ne tournait qu'en local, avec des doublons de données, du code dupliqué et des failles de sécurité. Je la laisse consolidée, documentée et en ligne sur Render et Supabase.
+Le projet s'est déroulé sur six semaines, du 30 octobre au 11 décembre 2026. J'ai reçu une application riche mais qui ne tournait qu'en local, avec des doublons de données, du code dupliqué et des failles de sécurité. Je la laisse consolidée, documentée et en ligne sur Render et Supabase.
 
 En résumé :
 
