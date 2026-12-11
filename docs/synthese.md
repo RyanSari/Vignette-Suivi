@@ -138,8 +138,18 @@ Chaque problème du document d'audit de la semaine 1 est repris dans le [suivi](
 
 ## 4. Bilan
 
-!!! note "En cours"
-    Cette section sera complétée à la fin de la session.
+Le projet s'est déroulé sur six semaines, du 30 octobre au 4 décembre 2026. J'ai reçu une application riche mais qui ne tournait qu'en local, avec des doublons de données, du code dupliqué et des failles de sécurité. Je la laisse consolidée, documentée et en ligne sur Render et Supabase.
+
+En résumé :
+
+- **Objectifs** : les dix objectifs fixés au départ sont atteints. 
+- **Sécurité** : les cinq failles trouvées pendant l'audit sont corrigées.
+- **Code** : une seule source pour le schéma de la base, les droits d'accès, l'import Glottolog et les messages de l'interface.
+- **Nouvelles fonctions** : vignettes en SVG sécurisé, export SVG, ZIP et HTML, 61 pays ajoutés sur la carte.
+- **Tests** : 414 tests backend et 214 tests frontend passent, plus 16 tests d'intégration sur une vraie base PostgreSQL.
+- **Reprise du projet** : dépôt séparé en backend/ et frontend/, démarrage en une commande avec `./start.sh`.
+
+Les sous-sections suivantes détaillent les objectifs, les difficultés rencontrées, les limites et ce que j'ai appris.
 
 ### Objectifs
 
